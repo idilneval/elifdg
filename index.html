@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/nocturne-d4a8d56b-9876-4b2d-84f3-8911c3a22652/styles.css">
+<script src="_ds/nocturne-d4a8d56b-9876-4b2d-84f3-8911c3a22652/_ds_bundle.js"></script>
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<script src="./image-slot.js"></script>
+<style>
+@keyframes confetti-fall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(440px) rotate(360deg); opacity: 0; } }
+@keyframes pop-in { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes flame-flicker { 0%, 100% { transform: scale(1) rotate(-3deg); } 50% { transform: scale(1.15) rotate(3deg); } }
+@keyframes glitter-twinkle { 0%, 100% { opacity: 0.45; background-position: 0 0, 60px 90px, 130px 40px; } 50% { opacity: 0.9; background-position: 6px 4px, 54px 96px, 136px 34px; } }
+@keyframes metallic-sheen { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes sparkle-spin { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.2); } 100% { transform: rotate(360deg) scale(1); } }
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:linear-gradient(135deg, var(--color-neutral-900) 0%, var(--color-neutral-700) 22%, var(--color-neutral-800) 38%, var(--color-neutral-500) 50%, var(--color-neutral-800) 62%, var(--color-neutral-700) 78%, var(--color-neutral-900) 100%);background-size:300% 300%;animation:metallic-sheen 12s ease-in-out infinite;color:var(--color-text);position:relative;overflow:hidden;padding:calc(var(--space-8) * 2) 24px calc(var(--space-8) * 3);">
+
+  <div style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;background-image:radial-gradient(circle, var(--color-neutral-100) 1.2px, transparent 1.8px), radial-gradient(circle, var(--color-neutral-100) 1px, transparent 1.6px), radial-gradient(circle, var(--color-accent-300) 1.2px, transparent 1.8px);background-size:120px 120px, 90px 90px, 200px 200px;animation:glitter-twinkle 4s ease-in-out infinite;"></div>
+
+  <div style="position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden;">
+    <sc-for list="{{ confettiPieces }}" as="piece" hint-placeholder-count="0">
+      <div style="position:absolute;top:-20px;left:{{ piece.left }}%;width:8px;height:12px;border-radius:2px;background:{{ piece.bg }};animation:confetti-fall {{ piece.duration }} linear {{ piece.delay }} forwards;"></div>
+    </sc-for>
+  </div>
+
+  <div style="max-width:640px;margin:0 auto;text-align:center;">
+    <h6 style="color:var(--color-accent);margin:0 0 var(--space-6);display:flex;align-items:center;justify-content:center;gap:6px;"><i class="ph ph-sparkle" style="animation:sparkle-spin 3s linear infinite;"></i>28. Yaşını Kutluyoruz<i class="ph ph-sparkle" style="animation:sparkle-spin 3s linear infinite reverse;"></i></h6>
+    <h1 style="font-family:var(--font-heading);font-weight:var(--font-heading-weight);font-size:clamp(34px,5.5vw,52px);letter-spacing:-0.02em;margin:0 0 var(--space-6);line-height:1.12;display:flex;align-items:center;justify-content:center;gap:14px;"><i class="ph ph-sparkle" style="font-size:0.55em;color:var(--color-accent-300);animation:sparkle-spin 4s linear infinite;"></i>İyiki doğdun Elifim!<i class="ph ph-sparkle" style="font-size:0.55em;color:var(--color-accent-300);animation:sparkle-spin 4s linear infinite reverse;"></i></h1>
+    <p style="font-size:17px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 78%, transparent);max-width:520px;margin:0 auto var(--space-8);">28. yaşına giriyorsun ve bunu kutlamak için sana küçük bir köşe hazırladım. Beraber biriktirdiğimiz onca anı, gülüşme ve saçmalık için — iyi ki varsın. Umarım gününün her anı seni gülümsetir.</p>
+
+    <sc-if value="{{ showCandleIntro }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <div onClick="{{ toggleCandle }}" style="width:172px;height:86px;margin:60px auto 0;position:relative;cursor:pointer;background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-md) var(--radius-md) var(--radius-lg) var(--radius-lg);box-shadow:var(--shadow-sm);">
+          <div style="position:absolute;top:-30px;left:28%;width:6px;height:30px;background:var(--color-neutral-800);border-radius:2px;">
+            <sc-if value="{{ candlesLit }}" hint-placeholder-val="{{ true }}">
+              <span style="position:absolute;top:-13px;left:50%;transform:translateX(-50%);width:9px;height:13px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:radial-gradient(circle, var(--color-accent-300), var(--color-accent));animation:flame-flicker 0.6s ease-in-out infinite;"></span>
+            </sc-if>
+          </div>
+          <div style="position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:6px;height:30px;background:var(--color-neutral-800);border-radius:2px;">
+            <sc-if value="{{ candlesLit }}" hint-placeholder-val="{{ true }}">
+              <span style="position:absolute;top:-13px;left:50%;transform:translateX(-50%);width:9px;height:13px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:radial-gradient(circle, var(--color-accent-300), var(--color-accent));animation:flame-flicker 0.6s ease-in-out infinite;"></span>
+            </sc-if>
+          </div>
+          <div style="position:absolute;top:-30px;left:72%;width:6px;height:30px;background:var(--color-neutral-800);border-radius:2px;">
+            <sc-if value="{{ candlesLit }}" hint-placeholder-val="{{ true }}">
+              <span style="position:absolute;top:-13px;left:50%;transform:translateX(-50%);width:9px;height:13px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:radial-gradient(circle, var(--color-accent-300), var(--color-accent));animation:flame-flicker 0.6s ease-in-out infinite;"></span>
+            </sc-if>
+          </div>
+          <i class="ph ph-cake" style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:26px;color:color-mix(in srgb, var(--color-text) 35%, transparent);"></i>
+        </div>
+        <sc-if value="{{ candlesLit }}" hint-placeholder-val="{{ true }}">
+          <p style="margin-top:var(--space-4);color:color-mix(in srgb, var(--color-text) 55%, transparent);font-size:13px;">Mumları üflemek için dokun.</p>
+        </sc-if>
+        <sc-if value="{{ candlesBlown }}" hint-placeholder-val="{{ false }}">
+          <p style="margin-top:var(--space-4);color:var(--color-accent-300);font-weight:var(--font-heading-weight);font-size:15px;animation:pop-in 0.4s ease;">Dileğini tuttun mu? İyi ki doğdun.</p>
+        </sc-if>
+      </div>
+    </sc-if>
+  </div>
+
+  <hr class="hr" style="max-width:960px;margin:64px auto;">
+
+  <div style="max-width:1100px;margin:0 auto;">
+    <div style="text-align:left;margin-bottom:var(--space-8);">
+      <h6 style="color:var(--color-accent);margin:0 0 var(--space-2);display:flex;align-items:center;gap:6px;"><i class="ph ph-sparkle"></i>Galeri</h6>
+      <h2 style="margin:0 0 var(--space-2);">Anılarımızdan Kareler</h2>
+      <p style="color:color-mix(in srgb, var(--color-text) 60%, transparent);margin:0;font-size:14px;">Birlikte biriktirdiğimiz kareleri buraya bırak.</p>
+    </div>
+    <div style="columns:3 220px;column-gap:var(--space-4);">
+      <div class="lighten" style="position:relative;break-inside:avoid;margin-bottom:var(--space-4);"><image-slot id="photo-1" src="uploads/el1.jpg" shape="rounded" radius="8" style="width:100%;height:260px;background:var(--color-surface);"></image-slot><button onClick="{{ openPhoto1 }}" style="position:absolute;top:8px;right:8px;width:28px;height:28px;border:none;border-radius:6px;background:color-mix(in srgb, var(--color-neutral-900) 65%, transparent);color:var(--color-text);cursor:pointer;display:flex;align-items:center;justify-content:center;"><i class="ph ph-arrows-out"></i></button></div>
+      <div class="lighten" style="position:relative;break-inside:avoid;margin-bottom:var(--space-4);"><image-slot id="photo-2" src="uploads/el2.jpg" shape="rounded" radius="8" style="width:100%;height:320px;background:var(--color-surface);"></image-slot><button onClick="{{ openPhoto2 }}" style="position:absolute;top:8px;right:8px;width:28px;height:28px;border:none;border-radius:6px;background:color-mix(in srgb, var(--color-neutral-900) 65%, transparent);color:var(--color-text);cursor:pointer;display:flex;align-items:center;justify-content:center;"><i class="ph ph-arrows-out"></i></button></div>
+      <div class="lighten" style="position:relative;break-inside:avoid;margin-bottom:var(--space-4);"><image-slot id="photo-3" src="uploads/el3.jpg" shape="rounded" radius="8" style="width:100%;height:220px;background:var(--color-surface);"></image-slot><button onClick="{{ openPhoto3 }}" style="position:absolute;top:8px;right:8px;width:28px;height:28px;border:none;border-radius:6px;background:color-mix(in srgb, var(--color-neutral-900) 65%, transparent);color:var(--color-text);cursor:pointer;display:flex;align-items:center;justify-content:center;"><i class="ph ph-arrows-out"></i></button></div>
+      <div class="lighten" style="position:relative;break-inside:avoid;margin-bottom:var(--space-4);"><image-slot id="photo-4" src="uploads/el4.jpg" shape="rounded" radius="8" style="width:100%;height:300px;background:var(--color-surface);"></image-slot><button onClick="{{ openPhoto4 }}" style="position:absolute;top:8px;right:8px;width:28px;height:28px;border:none;border-radius:6px;background:color-mix(in srgb, var(--color-neutral-900) 65%, transparent);color:var(--color-text);cursor:pointer;display:flex;align-items:center;justify-content:center;"><i class="ph ph-arrows-out"></i></button></div>
+      <div class="lighten" style="position:relative;break-inside:avoid;margin-bottom:var(--space-4);"><image-slot id="photo-5" src="uploads/el5.jpg" shape="rounded" radius="8" style="width:100%;height:260px;background:var(--color-surface);"></image-slot><button onClick="{{ openPhoto5 }}" style="position:absolute;top:8px;right:8px;width:28px;height:28px;border:none;border-radius:6px;background:color-mix(in srgb, var(--color-neutral-900) 65%, transparent);color:var(--color-text);cursor:pointer;display:flex;align-items:center;justify-content:center;"><i class="ph ph-arrows-out"></i></button></div>
+      <div class="lighten" style="position:relative;break-inside:avoid;margin-bottom:var(--space-4);"><image-slot id="photo-6" src="uploads/el5-b59ec48c.jpg" shape="rounded" radius="8" style="width:100%;height:340px;background:var(--color-surface);"></image-slot><button onClick="{{ openPhoto6 }}" style="position:absolute;top:8px;right:8px;width:28px;height:28px;border:none;border-radius:6px;background:color-mix(in srgb, var(--color-neutral-900) 65%, transparent);color:var(--color-text);cursor:pointer;display:flex;align-items:center;justify-content:center;"><i class="ph ph-arrows-out"></i></button></div>
+      <div class="lighten" style="position:relative;break-inside:avoid;margin-bottom:var(--space-4);"><image-slot id="photo-7" src="uploads/elif6.jpg" shape="rounded" radius="8" style="width:100%;height:240px;background:var(--color-surface);"></image-slot><button onClick="{{ openPhoto7 }}" style="position:absolute;top:8px;right:8px;width:28px;height:28px;border:none;border-radius:6px;background:color-mix(in srgb, var(--color-neutral-900) 65%, transparent);color:var(--color-text);cursor:pointer;display:flex;align-items:center;justify-content:center;"><i class="ph ph-arrows-out"></i></button></div>
+      <div class="lighten" style="position:relative;break-inside:avoid;margin-bottom:var(--space-4);"><image-slot id="photo-8" src="uploads/elif7.jpg" shape="rounded" radius="8" style="width:100%;height:280px;background:var(--color-surface);"></image-slot><button onClick="{{ openPhoto8 }}" style="position:absolute;top:8px;right:8px;width:28px;height:28px;border:none;border-radius:6px;background:color-mix(in srgb, var(--color-neutral-900) 65%, transparent);color:var(--color-text);cursor:pointer;display:flex;align-items:center;justify-content:center;"><i class="ph ph-arrows-out"></i></button></div>
+      <div class="lighten" style="position:relative;break-inside:avoid;margin-bottom:var(--space-4);"><image-slot id="photo-9" src="uploads/elif8.jpg" shape="rounded" radius="8" style="width:100%;height:320px;background:var(--color-surface);"></image-slot><button onClick="{{ openPhoto9 }}" style="position:absolute;top:8px;right:8px;width:28px;height:28px;border:none;border-radius:6px;background:color-mix(in srgb, var(--color-neutral-900) 65%, transparent);color:var(--color-text);cursor:pointer;display:flex;align-items:center;justify-content:center;"><i class="ph ph-arrows-out"></i></button></div>
+      <div class="lighten" style="position:relative;break-inside:avoid;margin-bottom:var(--space-4);"><image-slot id="photo-10" src="uploads/elif9.jpg" shape="rounded" radius="8" style="width:100%;height:240px;background:var(--color-surface);"></image-slot><button onClick="{{ openPhoto10 }}" style="position:absolute;top:8px;right:8px;width:28px;height:28px;border:none;border-radius:6px;background:color-mix(in srgb, var(--color-neutral-900) 65%, transparent);color:var(--color-text);cursor:pointer;display:flex;align-items:center;justify-content:center;"><i class="ph ph-arrows-out"></i></button></div>
+    </div>
+  </div>
+
+  <div onClick="{{ closeLightbox }}" style="position:fixed;inset:0;z-index:200;background:color-mix(in srgb, var(--color-neutral-900) 82%, transparent);align-items:center;justify-content:center;padding:40px;display:{{ lightboxDisplay }};">
+    <button onClick="{{ closeLightbox }}" style="position:absolute;top:24px;right:24px;width:40px;height:40px;border:1px solid var(--color-divider);border-radius:50%;background:var(--color-surface);color:var(--color-text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;"><i class="ph ph-x"></i></button>
+    <img src="{{ lightboxSrc }}" style="max-width:90vw;max-height:88vh;object-fit:contain;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);">
+  </div>
+
+  <hr class="hr" style="max-width:960px;margin:64px auto;">
+
+  <div style="max-width:960px;margin:0 auto;">
+    <div style="text-align:left;margin-bottom:var(--space-6);">
+      <h6 style="color:var(--color-accent);margin:0 0 var(--space-2);display:flex;align-items:center;gap:6px;"><i class="ph ph-sparkle"></i>Oyun Köşesi</h6>
+      <h2 style="margin:0 0 var(--space-2);">Küçük Bir Doğum Günü Oyun Köşesi</h2>
+      <p style="color:color-mix(in srgb, var(--color-text) 60%, transparent);margin:0 0 var(--space-6);font-size:14px;">Dört kısa oyun, hepsi senin için.</p>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-bottom:var(--space-6);">
+      <div style="width:8px;height:8px;border-radius:50%;background:{{ dotMemoryBg }};transition:background .3s;"></div>
+      <div style="width:8px;height:8px;border-radius:50%;background:{{ dotQuizBg }};transition:background .3s;"></div>
+      <div style="width:8px;height:8px;border-radius:50%;background:{{ dotWheelBg }};transition:background .3s;"></div>
+      <div style="width:8px;height:8px;border-radius:50%;background:{{ dotWhoBg }};transition:background .3s;"></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-4);">
+      <div class="card">
+        <i class="ph ph-cards" style="font-size:26px;color:var(--color-accent);"></i>
+        <h3 class="card-title">Hafıza Oyunu</h3>
+        <p class="card-body">Kartları çevir, eşleri bul.</p>
+        <sc-if value="{{ completedMemory }}" hint-placeholder-val="{{ false }}">
+          <span class="tag tag-outline">Tamamlandı</span>
+        </sc-if>
+        <button class="btn btn-primary btn-block" onClick="{{ openMemory }}">Oyna</button>
+      </div>
+
+      <div class="card">
+        <i class="ph ph-question" style="font-size:26px;color:var(--color-accent);"></i>
+        <h3 class="card-title">Beni Ne Kadar Tanıyorsun?</h3>
+        <p class="card-body">Kısa bir quiz ile arkadaşlığımızı test edelim.</p>
+        <sc-if value="{{ completedQuiz }}" hint-placeholder-val="{{ false }}">
+          <span class="tag tag-outline">Tamamlandı</span>
+        </sc-if>
+        <button class="btn btn-primary btn-block" onClick="{{ openQuiz }}">Başla</button>
+      </div>
+
+      <div class="card">
+        <i class="ph ph-disc" style="font-size:26px;color:var(--color-accent);"></i>
+        <h3 class="card-title">Sürpriz Çarkı</h3>
+        <p class="card-body">Çevir ve doğum günü sürprizini kap.</p>
+        <sc-if value="{{ completedWheel }}" hint-placeholder-val="{{ false }}">
+          <span class="tag tag-outline">Tamamlandı</span>
+        </sc-if>
+        <button class="btn btn-primary btn-block" onClick="{{ openWheel }}">Çevir</button>
+      </div>
+
+      <div class="card">
+        <i class="ph ph-users-three" style="font-size:26px;color:var(--color-accent);"></i>
+        <h3 class="card-title">Kim Ne Yaptı?</h3>
+        <p class="card-body">Bir soru seç, doğru cevabı gör.</p>
+        <sc-if value="{{ completedWho }}" hint-placeholder-val="{{ false }}">
+          <span class="tag tag-outline">Tamamlandı</span>
+        </sc-if>
+        <button class="btn btn-primary btn-block" onClick="{{ openWho }}">Başla</button>
+      </div>
+    </div>
+
+    <sc-if value="{{ isMemoryActive }}" hint-placeholder-val="{{ false }}">
+      <div class="card elev-md" style="position:relative;margin-top:var(--space-6);padding:var(--space-6);animation:pop-in 0.3s ease;">
+        <button class="btn btn-ghost btn-icon" onClick="{{ closeGame }}" style="position:absolute;top:var(--space-3);right:var(--space-3);"><i class="ph ph-x"></i></button>
+        <div style="display:flex;justify-content:center;align-items:center;gap:var(--space-4);margin-bottom:var(--space-6);">
+          <h3 class="card-title" style="margin:0;">Hafıza Oyunu</h3>
+          <span class="text-muted" style="font-size:13px;">Hamle: {{ memoryMoves }}</span>
+          <button class="btn btn-secondary" onClick="{{ resetMemory }}">Karıştır</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-3);max-width:420px;margin:0 auto;">
+          <sc-for list="{{ memoryCards }}" as="card" hint-placeholder-count="12">
+            <div onClick="{{ card.onClick }}" style="position:relative;aspect-ratio:1;border-radius:var(--radius-md);overflow:hidden;cursor:pointer;">
+              <img src="{{ card.photo }}" style="width:100%;height:100%;object-fit:cover;display:block;">
+              <div style="position:absolute;inset:0;display:{{ card.overlayDisplay }};align-items:center;justify-content:center;background:{{ card.tileBg }};transition:background .2s;">
+                <i class="ph ph-question" style="font-size:22px;color:color-mix(in srgb, var(--color-text) 60%, transparent);"></i>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ memoryWon }}" hint-placeholder-val="{{ false }}">
+          <p style="text-align:center;margin-top:var(--space-6);font-weight:var(--font-heading-weight);color:var(--color-accent-300);font-size:16px;">Harika! Hepsini buldun.</p>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isQuizActive }}" hint-placeholder-val="{{ false }}">
+      <div class="card elev-md" style="position:relative;margin-top:var(--space-6);padding:var(--space-6);animation:pop-in 0.3s ease;">
+        <button class="btn btn-ghost btn-icon" onClick="{{ closeGame }}" style="position:absolute;top:var(--space-3);right:var(--space-3);"><i class="ph ph-x"></i></button>
+        <sc-if value="{{ quizNotFinished }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <p class="text-muted" style="text-align:center;font-size:13px;margin:0 0 var(--space-2);">Soru {{ quizIndex }} / {{ quizTotal }}</p>
+            <p style="text-align:center;font-size:19px;font-weight:var(--font-heading-weight);margin:0 0 var(--space-6);">{{ quizQuestionText }}</p>
+            <div style="display:flex;flex-direction:column;gap:var(--space-3);max-width:420px;margin:0 auto;">
+              <sc-for list="{{ quizOptions }}" as="opt" hint-placeholder-count="3">
+                <button onClick="{{ opt.onClick }}" disabled="{{ opt.disabled }}" style="padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);text-align:left;font-size:15px;font-family:var(--font-body);cursor:pointer;background:{{ opt.bg }};border:1px solid {{ opt.border }};color:var(--color-text);">{{ opt.text }}</button>
+              </sc-for>
+            </div>
+            <sc-if value="{{ isAnswered }}" hint-placeholder-val="{{ false }}">
+              <button class="btn btn-primary" onClick="{{ nextQuestion }}" style="display:flex;margin:var(--space-6) auto 0;">{{ nextLabel }}</button>
+            </sc-if>
+          </div>
+        </sc-if>
+        <sc-if value="{{ quizFinished }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;">
+            <p style="font-size:21px;font-weight:var(--font-heading-weight);font-family:var(--font-heading);margin:0 0 var(--space-2);">Sonucun: {{ quizScore }} / {{ quizTotal }}</p>
+            <p class="text-muted" style="margin:0 0 var(--space-6);">Beni ne kadar iyi tanıdığını gördün, ne olursa olsun harikasın.</p>
+            <button class="btn btn-primary" onClick="{{ restartQuiz }}">Tekrar Oyna</button>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isWhoActive }}" hint-placeholder-val="{{ false }}">
+      <div class="card elev-md" style="position:relative;margin-top:var(--space-6);padding:var(--space-6);animation:pop-in 0.3s ease;">
+        <button class="btn btn-ghost btn-icon" onClick="{{ closeGame }}" style="position:absolute;top:var(--space-3);right:var(--space-3);"><i class="ph ph-x"></i></button>
+        <sc-if value="{{ whoNotFinished }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <p class="text-muted" style="text-align:center;font-size:13px;margin:0 0 var(--space-2);">Soru {{ whoIndex }} / {{ whoTotal }}</p>
+            <p style="text-align:center;font-size:19px;font-weight:var(--font-heading-weight);margin:0 0 var(--space-6);">{{ whoQuestionText }}</p>
+            <div style="display:flex;flex-direction:column;gap:var(--space-3);max-width:420px;margin:0 auto;">
+              <sc-for list="{{ whoOptions }}" as="opt" hint-placeholder-count="3">
+                <button onClick="{{ opt.onClick }}" disabled="{{ opt.disabled }}" style="padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);text-align:left;font-size:15px;font-family:var(--font-body);cursor:pointer;background:{{ opt.bg }};border:1px solid {{ opt.border }};color:var(--color-text);">{{ opt.text }}</button>
+              </sc-for>
+            </div>
+            <sc-if value="{{ isWhoAnswered }}" hint-placeholder-val="{{ false }}">
+              <button class="btn btn-primary" onClick="{{ nextWhoQuestion }}" style="display:flex;margin:var(--space-6) auto 0;">{{ nextWhoLabel }}</button>
+            </sc-if>
+          </div>
+        </sc-if>
+        <sc-if value="{{ whoFinished }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;">
+            <p style="font-size:21px;font-weight:var(--font-heading-weight);font-family:var(--font-heading);margin:0 0 var(--space-2);">Sonucun: {{ whoScore }} / {{ whoTotal }}</p>
+            <p class="text-muted" style="margin:0 0 var(--space-6);">Kim ne yapmış, öğrendin.</p>
+            <button class="btn btn-primary" onClick="{{ restartWho }}">Tekrar Oyna</button>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isWheelActive }}" hint-placeholder-val="{{ false }}">
+      <div class="card elev-md" style="position:relative;margin-top:var(--space-6);padding:var(--space-6);text-align:center;animation:pop-in 0.3s ease;">
+        <button class="btn btn-ghost btn-icon" onClick="{{ closeGame }}" style="position:absolute;top:var(--space-3);right:var(--space-3);"><i class="ph ph-x"></i></button>
+        <h3 class="card-title" style="margin:0 0 var(--space-6);">Sürpriz Çarkı</h3>
+        <div style="position:relative;width:260px;height:260px;margin:0 auto var(--space-6);">
+          <div style="position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:14px solid var(--color-text);z-index:2;"></div>
+          <div style="width:100%;height:100%;border-radius:50%;position:relative;transform:rotate({{ wheelRotation }}deg);transition:transform 4s cubic-bezier(.12,.67,.2,1);background:conic-gradient(from 0deg, var(--color-accent-500) 0deg 45deg, var(--color-accent-800) 45deg 90deg, var(--color-accent-500) 90deg 135deg, var(--color-accent-800) 135deg 180deg, var(--color-accent-500) 180deg 225deg, var(--color-accent-800) 225deg 270deg, var(--color-accent-500) 270deg 315deg, var(--color-accent-800) 315deg 360deg);box-shadow:var(--shadow-md);">
+            <sc-for list="{{ wheelPrizes }}" as="prize" hint-placeholder-count="8">
+              <span style="position:absolute;top:50%;left:50%;width:88px;margin-left:-44px;text-align:center;font-size:10px;font-weight:var(--font-heading-weight);color:var(--color-neutral-100);transform-origin:50% 0;transform:rotate({{ prize.angle }}deg) translateY(8px);">{{ prize.text }}</span>
+            </sc-for>
+          </div>
+        </div>
+        <button class="btn btn-primary" onClick="{{ spinWheel }}" disabled="{{ wheelSpinning }}">{{ spinLabel }}</button>
+        <sc-if value="{{ hasWheelResult }}" hint-placeholder-val="{{ false }}">
+          <p style="margin-top:var(--space-6);font-size:16px;font-weight:var(--font-heading-weight);font-family:var(--font-heading);">Kazandığın: {{ wheelResult }}</p>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ allCompleted }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:var(--space-8);text-align:center;padding:var(--space-8);border-radius:var(--radius-lg);background:radial-gradient(900px 300px at 85% -40%, color-mix(in srgb, var(--color-section-glow) 70%, transparent), transparent 64%), var(--color-section);animation:pop-in 0.4s ease;">
+        <p style="font-family:var(--font-heading);font-weight:var(--font-heading-weight);font-size:20px;margin:0;color:var(--color-neutral-100);">Tüm oyunları tamamladın, {{ friendName }}. Bu gece kutlama senin.</p>
+      </div>
+    </sc-if>
+  </div>
+
+  <p class="text-muted" style="text-align:center;font-size:13px;margin-top:64px;">bir arkadaşından, sevgiyle.</p>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;friendName&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Elif&quot;, &quot;tsType&quot;: &quot;string&quot;},
+  &quot;showCandleIntro&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;}
+}">
+class Component extends DCLogic {
+  state = {
+    candlesBlown: false,
+    confettiPieces: [],
+    activeGame: null,
+    completed: { memory: false, quiz: false, wheel: false, who: false },
+    memoryCards: [],
+    memoryFirst: null,
+    memoryMoves: 0,
+    memoryLocked: false,
+    quizIndex: 0,
+    quizAnswers: [],
+    quizScore: 0,
+    quizFinished: false,
+    wheelRotation: 0,
+    wheelSpinning: false,
+    wheelResult: null,
+    whoIndex: 0,
+    whoAnswers: [],
+    whoScore: 0,
+    whoFinished: false,
+    lightboxSrc: null
+  };
+
+  openLightbox(src) { this.setState({ lightboxSrc: src }); }
+  closeLightbox() { this.setState({ lightboxSrc: null }); }
+
+  quizQuestions = [
+    { text: "En sevdiği tatlı hangisi?", options: ["Çikolatalı pasta", "Cheesecake", "Baklava"], correct: 0 },
+    { text: "Elif'in neye alerjisi var?", options: ["Ananas", "Fıstık", "Çilek"], correct: 0 },
+    { text: "Elif hangi dating app'lerini kullandı?", options: ["Tinder", "Hiçbirini, hiç kullanmadı", "Bumble"], correct: 1 },
+    { text: "Elif'in en sevdiği alkol nedir?", options: ["Gin", "Votka", "Rakı"], correct: 0 },
+    { text: "Elif'in resmi olarak kaç kardeşi var?", options: ["1", "2", "3"], correct: 2 },
+    { text: "Doğum gününde en çok neyi ister?", options: ["Sürpriz parti", "Sakin bir akşam", "Arkadaşlarıyla gezmek"], correct: 0 }
+  ];
+
+  // "Kim Ne Yaptı?" oyunu — sorularını buraya kendin ekle/değiştir.
+  // Format: { text: "Soru?", options: ["Seçenek A", "Seçenek B", "Seçenek C"], correct: 0 }
+  // "correct" doğru seçeneğin index'i (0 = A, 1 = B, 2 = C).
+  whoQuestions = [
+  {
+    text: "İddianamede örgüt lideri olarak gösterilen kişi kim?",
+    options: ["Ahmet Göçmez", "Mehmet Akif Ersoy", "Mustafa Manaz"],
+    correct: 1
+  },
+  {
+    text: "İddianamede Yetiş-Yakala isimli işletmenin sahibi olarak kim geçiyor?",
+    options: ["Ahmet Göçmez", "Ufuk Tetik", "Taner Çağlı"],
+    correct: 0
+  },
+  {
+    text: "Network Global Lojistik isimli şirketin sahibi olarak kim belirtiliyor?",
+    options: ["Tolga Aykut", "Mustafa Manaz", "Nurullah Mahmut Dündar"],
+    correct: 1
+  },
+  {
+    text: "İddianamede kripto para sektöründe tanınan kişi olarak kim anlatılıyor?",
+    options: ["Nurullah Mahmut Dündar", "Ahmet Göçmez", "Taner Çağlı"],
+    correct: 0
+  },
+  {
+    text: "İngilizce öğretmeni ve aynı zamanda YouTube içerik üreticisi olduğu belirtilen kişi kim?",
+    options: ["Ufuk Tetik", "Tolga Aykut", "Taner Çağlı"],
+    correct: 2
+  },
+  {
+    text: "Müzik yapımcılığı yaptığı belirtilen kişi kim?",
+    options: ["Tolga Aykut", "Mustafa Manaz", "Ahmet Göçmez"],
+    correct: 0
+  },
+  {
+    text: "Mehmet Akif Ersoy ile eskiye dayalı arkadaşlığı olduğu ve Habertürk TV'de birçok programa katıldığı belirtilen kişi kim?",
+    options: ["Ufuk Tetik", "Taner Çağlı", "Nurullah Mahmut Dündar"],
+    correct: 0
+  },
+  {
+    text: "İddianameye göre Ulus'taki daireyi birlikte kiralayan iki kişi kim?",
+    options: ["Mehmet Akif Ersoy ve Mustafa Manaz", "Ahmet Göçmez ve Tolga Aykut", "Ufuk Tetik ve Taner Çağlı"],
+    correct: 0
+  },
+  {
+    text: "Gizli tanık Atak'ın beyanına göre Ahmet Göçmez'in evine gidilemediği dönemlerde kimin Trump Towers'taki evine gidiliyordu?",
+    options: ["Mustafa Manaz", "Tolga Aykut", "Serdar Tokdemir"],
+    correct: 1
+  },
+  {
+    text: "Gizli tanık Atak'ın beyanında Mehmet Akif Ersoy adına araç aldığı ileri sürülen avukat kim?",
+    options: ["Serdar Tokdemir", "Mustafa Karataş", "Serkan Toper"],
+    correct: 0
+  },
+  {
+    text: "Gizli tanık Atak'ın anlatımına göre Mehmet Akif Ersoy ve Mustafa Manaz'ın sık gittiği belirtilen mekan hangisi?",
+    options: ["Kütüphane", "Reina", "Klein"],
+    correct: 0
+  },
+  {
+    text: "Gizli tanık Menekşe'nin beyanına göre kendisini Dalaman Havalimanı'ndan alarak Kaş'a götüren kişi kim?",
+    options: ["Ahmet Göçmez", "Mehmet Akif Ersoy", "Tolga Aykut"],
+    correct: 1
+  },
+  {
+    text: "Gizli tanık Menekşe'nin anlatımında Beykoz'daki konser sonrasında gidildiği belirtilen ev kime aitti?",
+    options: ["Mustafa Manaz", "Tolga Aykut", "Ufuk Tetik"],
+    correct: 1
+  },
+  {
+    text: "Gizli tanık Menekşe'nin beyanına göre Ulus'taki buluşmalara gelen isimlerden biri kimdi?",
+    options: ["Mustafa Manaz", "Serdar Tokdemir", "Nurullah Mahmut Dündar"],
+    correct: 0
+  },
+  {
+    text: "Gizli tanık Atak'ın ek beyanına göre Any isimli mekana Reyhan Bışkın'ı çağırdığı belirtilen kişi kim?",
+    options: ["Mehmet Akif Ersoy", "Mustafa Manaz", "Ahmet Göçmez"],
+    correct: 2
+  },
+  {
+    text: "Burcu Akyüz'ün ifadesine göre Mehmet Akif Ersoy, Mustafa Manaz ve Tolga Aykut ile tanışmasına vesile olan kişi kimdi?",
+    options: ["Ahmet Göçmez", "Ufuk Tetik", "Taner Çağlı"],
+    correct: 0
+  },
+  {
+    text: "Buse Öztay'ın ifadesine göre Mehmet Akif Ersoy ile ilk iletişimini nasıl kurdu?",
+    options: ["Instagram'dan televizyon programıyla ilgili mesaj göndererek", "Ahmet Göçmez'in evinde tanışarak", "Bir iş görüşmesinde tanışarak"],
+    correct: 0
+  },
+  {
+    text: "İddianamedeki Eylem 10 bölümünde şüpheli olarak adı geçenlerden biri kim?",
+    options: ["Tolga Aykut", "Ufuk Tetik", "Ahmet Göçmez"],
+    correct: 0
+  },
+  {
+    text: "İddianameye göre Eylem 10'da adı geçen Ulus'taki evi birlikte kiralayanlar kim?",
+    options: ["Mehmet Akif Ersoy ve Mustafa Manaz", "Mehmet Akif Ersoy ve Ahmet Göçmez", "Tolga Aykut ve Mustafa Manaz"],
+    correct: 0
+  },
+  {
+    text: "İddianamedeki değerlendirmeye göre 26 Ekim 2025'te Mehmet Akif Ersoy ile birlikte Suadiye'deki ofiste uyuşturucu kullandığını beyan ettiği belirtilen kişi kim?",
+    options: ["Mustafa Manaz", "Taner Çağlı", "Ufuk Tetik"],
+    correct: 0
+  }
+];
+
+  wheelPrizes = [
+    { text: "Hediyen: Sürpriz bir tişört!", angle: 22.5 },
+    { text: "Çark seni tişörte götürdü!", angle: 67.5 },
+    { text: "Kazandığın: Yepyeni bir tişört!", angle: 112.5 },
+    { text: "Sürpriz hediye: Bir tişört!", angle: 157.5 },
+    { text: "Tebrikler, tişört senin!", angle: 202.5 },
+    { text: "Hediyen hazır: Bir tişört!", angle: 247.5 },
+    { text: "Çark bu sefer de tişört dedi!", angle: 292.5 },
+    { text: "Sonuç: Sana özel bir tişört!", angle: 337.5 }
+  ];
+
+  componentDidMount() {
+    this.initMemory();
+  }
+
+  shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  initMemory() {
+    const photos = ['uploads/el1.jpg', 'uploads/el2.jpg', 'uploads/el3.jpg', 'uploads/el4.jpg', 'uploads/elif6.jpg', 'uploads/elif7.jpg'];
+    const deck = this.shuffle([...photos, ...photos]).map((p, i) => ({ id: i, photo: p, flipped: false, matched: false }));
+    this.setState({ memoryCards: deck, memoryFirst: null, memoryMoves: 0, memoryLocked: false });
+  }
+
+  markCompleted(name) {
+    this.setState(s => ({ completed: { ...s.completed, [name]: true } }));
+    this.triggerConfetti();
+  }
+
+  triggerConfetti() {
+    const colors = ['var(--color-accent-300)', 'var(--color-accent-500)', 'var(--color-neutral-200)', 'var(--color-accent-700)'];
+    const pieces = Array.from({ length: 36 }).map((_, i) => ({
+      id: Date.now() + '-' + i,
+      left: Math.round(Math.random() * 100),
+      bg: colors[Math.floor(Math.random() * colors.length)],
+      delay: (Math.random() * 0.4).toFixed(2) + 's',
+      duration: (2 + Math.random() * 1.2).toFixed(2) + 's'
+    }));
+    if (this.confettiTimeout) clearTimeout(this.confettiTimeout);
+    this.setState({ confettiPieces: pieces });
+    this.confettiTimeout = setTimeout(() => this.setState({ confettiPieces: [] }), 3200);
+  }
+
+  toggleCandle() {
+    if (this.state.candlesBlown) return;
+    this.setState({ candlesBlown: true });
+    this.triggerConfetti();
+  }
+
+  openGame(name) { this.setState({ activeGame: name }); }
+  closeGame() { this.setState({ activeGame: null }); }
+
+  flipCard(id) {
+    const { memoryCards, memoryFirst, memoryLocked } = this.state;
+    if (memoryLocked) return;
+    const card = memoryCards.find(c => c.id === id);
+    if (!card || card.flipped || card.matched) return;
+    const newCards = memoryCards.map(c => c.id === id ? { ...c, flipped: true } : c);
+    if (memoryFirst === null) {
+      this.setState({ memoryCards: newCards, memoryFirst: id });
+      return;
+    }
+    const firstCard = newCards.find(c => c.id === memoryFirst);
+    const moves = this.state.memoryMoves + 1;
+    if (firstCard.photo === card.photo) {
+      const matchedCards = newCards.map(c => (c.id === id || c.id === memoryFirst) ? { ...c, matched: true } : c);
+      const matchedCount = matchedCards.filter(c => c.matched).length;
+      this.setState({ memoryCards: matchedCards, memoryFirst: null, memoryMoves: moves });
+      if (matchedCount === matchedCards.length) this.markCompleted('memory');
+    } else {
+      this.setState({ memoryCards: newCards, memoryFirst: null, memoryMoves: moves, memoryLocked: true });
+      setTimeout(() => {
+        this.setState(s => ({
+          memoryCards: s.memoryCards.map(c => (c.id === id || c.id === memoryFirst) ? { ...c, flipped: false } : c),
+          memoryLocked: false
+        }));
+      }, 800);
+    }
+  }
+
+  selectAnswer(optIndex) {
+    const { quizAnswers, quizIndex } = this.state;
+    if (quizAnswers[quizIndex] !== undefined) return;
+    const answers = [...quizAnswers];
+    answers[quizIndex] = optIndex;
+    const correct = this.quizQuestions[quizIndex].correct === optIndex;
+    this.setState({ quizAnswers: answers, quizScore: this.state.quizScore + (correct ? 1 : 0) });
+  }
+
+  nextQuestion() {
+    const nextIndex = this.state.quizIndex + 1;
+    if (nextIndex >= this.quizQuestions.length) {
+      this.setState({ quizFinished: true });
+      this.markCompleted('quiz');
+    } else {
+      this.setState({ quizIndex: nextIndex });
+    }
+  }
+
+  restartQuiz() {
+    this.setState({ quizIndex: 0, quizAnswers: [], quizScore: 0, quizFinished: false });
+  }
+
+  selectWhoAnswer(optIndex) {
+    const { whoAnswers, whoIndex } = this.state;
+    if (whoAnswers[whoIndex] !== undefined) return;
+    const answers = [...whoAnswers];
+    answers[whoIndex] = optIndex;
+    const correct = this.whoQuestions[whoIndex].correct === optIndex;
+    this.setState({ whoAnswers: answers, whoScore: this.state.whoScore + (correct ? 1 : 0) });
+  }
+
+  nextWhoQuestion() {
+    const nextIndex = this.state.whoIndex + 1;
+    if (nextIndex >= this.whoQuestions.length) {
+      this.setState({ whoFinished: true });
+      this.markCompleted('who');
+    } else {
+      this.setState({ whoIndex: nextIndex });
+    }
+  }
+
+  restartWho() {
+    this.setState({ whoIndex: 0, whoAnswers: [], whoScore: 0, whoFinished: false });
+  }
+
+  spinWheel() {
+    if (this.state.wheelSpinning) return;
+    const idx = Math.floor(Math.random() * this.wheelPrizes.length);
+    const sliceAngle = 360 / this.wheelPrizes.length;
+    const current = this.state.wheelRotation % 360;
+    const desiredFinalMod = (360 - (idx * sliceAngle + sliceAngle / 2) + 360) % 360;
+    let delta = desiredFinalMod - current;
+    if (delta < 0) delta += 360;
+    const newRotation = this.state.wheelRotation + 5 * 360 + delta;
+    this.setState({ wheelSpinning: true, wheelRotation: newRotation, wheelResult: null });
+    setTimeout(() => {
+      this.setState({ wheelSpinning: false, wheelResult: this.wheelPrizes[idx].text });
+      this.markCompleted('wheel');
+    }, 4200);
+  }
+
+  renderVals() {
+    const s = this.state;
+    const friendName = this.props.friendName ?? 'Elif';
+    const showCandleIntro = this.props.showCandleIntro ?? true;
+
+    const memoryCards = s.memoryCards.map(c => {
+      const revealed = c.flipped || c.matched;
+      return {
+        id: c.id,
+        photo: c.photo,
+        overlayDisplay: revealed ? 'none' : 'flex',
+        tileBg: c.matched ? 'var(--color-accent-600)' : 'var(--color-accent-800)',
+        onClick: () => this.flipCard(c.id)
+      };
+    });
+    const memoryWon = memoryCards.length > 0 && s.memoryCards.every(c => c.matched);
+
+    const currentQ = this.quizQuestions[s.quizIndex];
+    const answeredIdx = s.quizAnswers[s.quizIndex];
+    const isAnswered = answeredIdx !== undefined;
+    const quizOptions = currentQ ? currentQ.options.map((text, i) => {
+      let bg = 'var(--color-surface)';
+      let border = 'var(--color-divider)';
+      if (isAnswered) {
+        if (i === currentQ.correct) { bg = 'var(--color-accent-800)'; border = 'var(--color-accent)'; }
+        else if (i === answeredIdx) { bg = 'var(--color-neutral-800)'; border = 'var(--color-neutral-600)'; }
+      }
+      return { text, onClick: () => this.selectAnswer(i), bg, border, disabled: isAnswered };
+    }) : [];
+    const isLastQuestion = s.quizIndex === this.quizQuestions.length - 1;
+
+    const currentWhoQ = this.whoQuestions[s.whoIndex];
+    const whoAnsweredIdx = s.whoAnswers[s.whoIndex];
+    const isWhoAnswered = whoAnsweredIdx !== undefined;
+    const whoOptions = currentWhoQ ? currentWhoQ.options.map((text, i) => {
+      let bg = 'var(--color-surface)';
+      let border = 'var(--color-divider)';
+      if (isWhoAnswered) {
+        if (i === currentWhoQ.correct) { bg = 'var(--color-accent-800)'; border = 'var(--color-accent)'; }
+        else if (i === whoAnsweredIdx) { bg = 'var(--color-neutral-800)'; border = 'var(--color-neutral-600)'; }
+      }
+      return { text, onClick: () => this.selectWhoAnswer(i), bg, border, disabled: isWhoAnswered };
+    }) : [];
+    const isLastWhoQuestion = s.whoIndex === this.whoQuestions.length - 1;
+
+    const wheelPrizes = this.wheelPrizes.map(p => ({ text: p.text, angle: p.angle }));
+
+    const completed = s.completed;
+    const allCompleted = completed.memory && completed.quiz && completed.wheel && completed.who;
+    const doneColor = 'var(--color-accent)';
+    const pendingColor = 'var(--color-neutral-700)';
+
+    return {
+      friendName, showCandleIntro,
+      candlesBlown: s.candlesBlown, candlesLit: !s.candlesBlown,
+      toggleCandle: () => this.toggleCandle(),
+      confettiPieces: s.confettiPieces,
+      isMemoryActive: s.activeGame === 'memory',
+      isQuizActive: s.activeGame === 'quiz',
+      isWheelActive: s.activeGame === 'wheel',
+      isWhoActive: s.activeGame === 'who',
+      openMemory: () => this.openGame('memory'),
+      openQuiz: () => this.openGame('quiz'),
+      openWheel: () => this.openGame('wheel'),
+      openWho: () => this.openGame('who'),
+      closeGame: () => this.closeGame(),
+      completedMemory: completed.memory, completedQuiz: completed.quiz, completedWheel: completed.wheel, completedWho: completed.who,
+      dotMemoryBg: completed.memory ? doneColor : pendingColor,
+      dotQuizBg: completed.quiz ? doneColor : pendingColor,
+      dotWheelBg: completed.wheel ? doneColor : pendingColor,
+      dotWhoBg: completed.who ? doneColor : pendingColor,
+      allCompleted,
+      whoIndex: s.whoIndex + 1, whoTotal: this.whoQuestions.length,
+      whoQuestionText: currentWhoQ ? currentWhoQ.text : '',
+      whoOptions, whoFinished: s.whoFinished, whoNotFinished: !s.whoFinished, whoScore: s.whoScore,
+      nextWhoLabel: isLastWhoQuestion ? 'Sonucu Gör' : 'Sonraki Soru',
+      isWhoAnswered, nextWhoQuestion: () => this.nextWhoQuestion(), restartWho: () => this.restartWho(),
+      memoryCards, memoryMoves: s.memoryMoves, memoryWon, resetMemory: () => this.initMemory(),
+      quizIndex: s.quizIndex + 1, quizTotal: this.quizQuestions.length,
+      quizQuestionText: currentQ ? currentQ.text : '',
+      quizOptions, quizFinished: s.quizFinished, quizNotFinished: !s.quizFinished, quizScore: s.quizScore,
+      nextLabel: isLastQuestion ? 'Sonucu Gör' : 'Sonraki Soru',
+      isAnswered, nextQuestion: () => this.nextQuestion(), restartQuiz: () => this.restartQuiz(),
+      wheelPrizes, wheelRotation: s.wheelRotation, wheelSpinning: s.wheelSpinning,
+      wheelResult: s.wheelResult, hasWheelResult: !!s.wheelResult, spinWheel: () => this.spinWheel(),
+      spinLabel: s.wheelSpinning ? 'Çevriliyor...' : (s.wheelResult ? 'Tekrar Çevir' : 'Çarkı Çevir'),
+      lightboxSrc: s.lightboxSrc || '', lightboxDisplay: s.lightboxSrc ? 'flex' : 'none', closeLightbox: () => this.closeLightbox(),
+      openPhoto1: () => this.openLightbox('uploads/el1.jpg'),
+      openPhoto2: () => this.openLightbox('uploads/el2.jpg'),
+      openPhoto3: () => this.openLightbox('uploads/el3.jpg'),
+      openPhoto4: () => this.openLightbox('uploads/el4.jpg'),
+      openPhoto5: () => this.openLightbox('uploads/el5.jpg'),
+      openPhoto6: () => this.openLightbox('uploads/el5-b59ec48c.jpg'),
+      openPhoto7: () => this.openLightbox('uploads/elif6.jpg'),
+      openPhoto8: () => this.openLightbox('uploads/elif7.jpg'),
+      openPhoto9: () => this.openLightbox('uploads/elif8.jpg'),
+      openPhoto10: () => this.openLightbox('uploads/elif9.jpg')
+    };
+  }
+}
+
+</script>
+</body>
+</html>
